@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orders Management - Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .orders-container {
+      margin-top: 20px;
+    }
+
+    .filter-status {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .status-filter-btn {
+      padding: 8px 15px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .status-filter-btn.active {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    .status-filter-btn:hover {
+      border-color: #667eea;
+    }
+
+    .clear-filter-btn {
+      padding: 8px 15px;
+      border: 1px solid #dc3545;
+      background: #dc3545;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: bold;
+    }
+
+    .clear-filter-btn:hover {
+      background: #c82333;
+      border-color: #c82333;
+    }
+
+    .orders-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .order-card {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .order-card.pending {
+      border-left-color: #ffc107;
+    }
+
+    .order-card.preparing {
+      border-left-color: #17a2b8;
+    }
+
+    .order-card.ready {
+      border-left-color: #28a745;
+    }
+
+    .order-card.completed {
+      border-left-color: #6c757d;
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .order-id {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .order-date {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .order-status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .order-status.pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .order-status.preparing {
+      background: #cfe2ff;
+      color: #084298;
+    }
+
+    .order-status.ready {
+      background: #d1e7dd;
+      color: #0f5132;
+    }
+
+    .order-status.completed {
+      background: #e2e3e5;
+      color: #383d41;
+    }
+
+    .customer-info {
+      margin-bottom: 15px;
+      padding: 10px;
+      background: white;
+      border-radius: 4px;
+    }
+
+    .customer-info h4 {
+      margin: 0 0 8px 0;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .customer-info p {
+      margin: 4px 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .order-items {
+      margin: 15px 0;
+      background: white;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .order-items h4 {
+      margin: 0 0 10px 0;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .item-qty {
+      color: #999;
+      margin: 0 10px;
+    }
+
+    .order-total {
+      font-weight: bold;
+      color: #28a745;
+      font-size: 16px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid #eee;
+      text-align: right;
+    }
+
+    .order-actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-btn {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-preparing {
+      background: #17a2b8;
+      color: white;
+    }
+
+    .btn-preparing:hover {
+      background: #138496;
+    }
+
+    .btn-ready {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-ready:hover {
+      background: #218838;
+    }
+
+    .btn-complete {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-complete:hover {
+      background: #5a6268;
+    }
+
+    .btn-delete {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #c82333;
+    }
+
+    .btn-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-disabled:hover {
+      background-color: inherit;
+    }
+
+    .refresh-btn {
+      padding: 10px 20px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .refresh-btn:hover {
+      background: #5568d3;
+    }
+
+    .auto-refresh {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .auto-refresh input {
+      width: auto;
+    }
+
+    .no-orders {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+      font-size: 16px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #667eea;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+  <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+  <h1>📋 Orders Management</h1>
+
+  <div class="auto-refresh">
+    <button class="refresh-btn" onclick="loadOrders()">🔄 Refresh Now</button>
+    <label>
+      <input type="checkbox" id="autoRefresh" checked onchange="toggleAutoRefresh()">
+      Auto-refresh every 5 seconds
+    </label>
+  </div>
+
+  <div class="filter-status">
+    <button class="status-filter-btn active" onclick="filterOrders('all')">All Orders</button>
+    <button class="status-filter-btn" onclick="filterOrders('pending')">⏳ Pending</button>
+    <button class="status-filter-btn" onclick="filterOrders('preparing')">👨‍🍳 Preparing</button>
+    <button class="status-filter-btn" onclick="filterOrders('ready')">✅ Ready</button>
+    <button class="status-filter-btn" onclick="filterOrders('completed')">🎉 Completed</button>
+    <button class="clear-filter-btn" onclick="clearFilters()">Clear Filters</button>
+  </div>
+
+  <div class="orders-grid" id="ordersContainer">
+    <p style="text-align: center; color: #999;">Loading orders...</p>
+  </div>
+</div>
+
+<script src="orders.js"></script>
+</body>
+</html>

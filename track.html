@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking - Royal Cafe</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .track-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .track-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-title {
+            text-align: center;
+            color: #8B4513;
+            margin-bottom: 30px;
+        }
+
+        .order-title h2 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .order-title p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+        }
+
+        .timeline-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s;
+        }
+
+        .timeline-step.completed .step-circle {
+            background: #28a745;
+            border-color: #28a745;
+            color: white;
+        }
+
+        .timeline-step.active .step-circle {
+            background: #0075be;
+            border-color: #0075be;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .timeline-step.inactive .step-circle {
+            background: white;
+            border-color: #ddd;
+            color: #999;
+        }
+
+        .step-label {
+            font-weight: bold;
+            margin-top: 10px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .order-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .order-items-list {
+            margin: 20px 0;
+        }
+
+        .order-items-list h4 {
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-preparing {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .status-ready {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-btn, .refresh-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn {
+            background: #8B4513;
+            color: white;
+        }
+
+        .back-btn:hover {
+            background: #A0522D;
+        }
+
+        .refresh-btn {
+            background: #0075be;
+            color: white;
+        }
+
+        .refresh-btn:hover {
+            background: #006199;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #8B4513;
+            font-size: 18px;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .track-container {
+                padding: 10px;
+            }
+
+            .timeline {
+                margin: 20px 0;
+            }
+
+            .step-circle {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-label::after {
+                content: ': ';
+            }
+
+            .detail-label, .detail-value {
+                display: inline;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="logo">
+        <svg class="crown-icon" viewBox="0 0 64 64">
+            <path d="M8 48h48l-4-28-12 12-8-20-8 20-12-12z"/>
+        </svg>
+        <span class="brand">The Royal Cafe</span>
+    </div>
+</header>
+
+<!-- TRACKING CONTAINER -->
+<div class="track-container">
+    <div class="track-card">
+        <div class="order-title">
+            <h2>📦 Order Tracking</h2>
+            <p id="orderIdDisplay"></p>
+        </div>
+
+        <div id="contentArea"></div>
+    </div>
+
+    <div class="actions">
+        <a href="index.html" class="back-btn">← Back to Menu</a>
+        <button class="refresh-btn" onclick="loadOrderDetails()">🔄 Refresh</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>📍 Thank you for visiting Royal Cafe</p>
+</footer>
+
+<script>
+    const API = "http://127.0.0.1:5000/orders";
+
+    // Get order ID from URL
+    function getOrderId() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('orderId');
+    }
+
+    // Load order details
+    function loadOrderDetails() {
+        const orderId = getOrderId();
+        
+        if (!orderId) {
+            document.getElementById('contentArea').innerHTML = '<div class="error">❌ No order ID provided</div>';
+            return;
+        }
+
+        document.getElementById('contentArea').innerHTML = '<div class="loading">🔍 Loading your order...</div>';
+
+        fetch(`${API}/${orderId}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    document.getElementById('contentArea').innerHTML = '<div class="error">❌ Order not found</div>';
+                    return;
+                }
+
+                document.getElementById('orderIdDisplay').textContent = `Order #${data.id}`;
+                displayOrder(data);
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                document.getElementById('contentArea').innerHTML = '<div class="error">❌ Failed to load order</div>';
+            });
+    }
+
+    function displayOrder(order) {
+        const contentArea = document.getElementById('contentArea');
+
+        // Status messages
+        const statusMessages = {
+            'pending': '⏳ Your order has been received and is waiting to be prepared.',
+            'preparing': '👨‍🍳 Your order is being prepared in the kitchen.',
+            'ready': '✅ Your order is ready! Please come to the counter for pickup.',
+            'completed': '🎉 Order completed! Thank you for your visit!'
+        };
+
+        // Timeline status
+        const statuses = ['pending', 'preparing', 'ready', 'completed'];
+        const currentIndex = statuses.indexOf(order.status);
+
+        let timelineHtml = '';
+        const icons = ['⏳', '👨‍🍳', '✅', '🎉'];
+        statuses.forEach((status, index) => {
+            let stepClass = 'inactive';
+            if (index < currentIndex) stepClass = 'completed';
+            else if (index === currentIndex) stepClass = 'active';
+
+            const labels = ['Pending', 'Preparing', 'Ready', 'Completed'];
+            timelineHtml += `
+                <div class="timeline-step ${stepClass}">
+                    <div class="step-circle">${icons[index]}</div>
+                    <div class="step-label">${labels[index]}</div>
+                </div>
+            `;
+        });
+
+        // Order items
+        let itemsHtml = '';
+        if (order.order_items && order.order_items.length > 0) {
+            order.order_items.forEach(item => {
+                itemsHtml += `
+                    <div class="item-row">
+                        <span>${item.menu_name || 'Item'} x${item.quantity}</span>
+                        <span>Rs. ${item.price * item.quantity}</span>
+                    </div>
+                `;
+            });
+        }
+
+        // Format date
+        const date = new Date(order.created_at);
+        const formattedDate = date.toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        const statusClass = `status-${order.status}`;
+        const statusText = order.status.charAt(0).toUpperCase() + order.status.slice(1);
+
+        contentArea.innerHTML = `
+            <div class="timeline">
+                ${timelineHtml}
+            </div>
+
+            <div class="status-message ${statusClass}">
+                ${statusMessages[order.status]}
+            </div>
+
+            <div class="order-details">
+                <div class="detail-row">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value">${statusText}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Customer Name</span>
+                    <span class="detail-value">${order.customer_name}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">${order.customer_phone}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Order Time</span>
+                    <span class="detail-value">${formattedDate}</span>
+                </div>
+            </div>
+
+            <div class="order-items-list">
+                <h4>Order Items</h4>
+                ${itemsHtml}
+                <div class="detail-row" style="margin-top: 15px; border-top: 2px solid #8B4513; padding-top: 15px;">
+                    <span class="detail-label" style="font-size: 16px;">Total Amount</span>
+                    <span class="detail-value" style="font-size: 16px; font-weight: bold;">Rs. ${order.total_amount}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    // Load on page load with auto-refresh every 10 seconds
+    window.addEventListener('DOMContentLoaded', () => {
+        loadOrderDetails();
+        setInterval(loadOrderDetails, 10000); // Auto-refresh every 10 seconds
+    });
+</script>
+
+</body>
+</html>

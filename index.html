@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Cafe | QR Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="logo">
+        <svg class="crown-icon" viewBox="0 0 64 64">
+            <path d="M8 48h48l-4-28-12 12-8-20-8 20-12-12z"/>
+        </svg>
+        <span class="brand">The Royal Cafe</span>
+    </div>
+    <a href="my-orders.html" class="header-link">📦 My Orders</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+
+    <!-- BACKGROUND SLIDES -->
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+
+    <!-- CONTENT -->
+    <div class="hero-content">
+        <h1>Menu</h1>
+        <p class="tagline">Taste of Royalty</p>
+
+        <!-- CATEGORY FILTER -->
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+            <button class="filter-btn" onclick="filterMenu('veg')">🌱 Veg</button>
+            <button class="filter-btn" onclick="filterMenu('nonveg')">🔴 Non-Veg</button>
+            <button class="filter-btn" onclick="filterMenu('drinks')">🥤 Drinks</button>
+            <button class="filter-btn" onclick="filterMenu('dessert')">🍰 Dessert</button>
+        </div>
+
+        <!-- MENU GRID -->
+        <section class="simple-menu" id="menuContainer">
+            <!-- Loaded dynamically from database -->
+        </section>
+    </div>
+</div>
+
+<!-- ORDER BOX -->
+<div class="order-box" id="orderBox">
+    <h3>🧾 Your Order</h3>
+
+    <ul id="orderList"></ul>
+
+    <div class="order-total">
+        Total: Rs. <span id="totalPrice">0</span>
+    </div>
+
+    <button class="clear-btn" onclick="clearOrder()">Clear Order</button>
+    <button class="checkout-btn" onclick="openCheckout()" id="checkoutBtn" style="display:none;">Proceed to Checkout</button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeCheckout()">&times;</span>
+        <h2>Confirm Your Order</h2>
+        <form id="checkoutForm">
+            <label>Your Name:</label>
+            <input type="text" id="customerName" placeholder="Enter your name" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+
+            <div class="order-summary" id="orderSummary"></div>
+
+            <div class="final-total">
+                Total Amount: Rs. <span id="finalTotal">0</span>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="submitOrder()">Place Order</button>
+            <button type="button" class="btn-cancel" onclick="closeCheckout()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>📍 Thank you for visiting Royal Cafe</p>
+</footer>
+
+<!-- JS -->
+<script src="customer.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 10px;">
+    <h1>🍽️ Admin Dashboard</h1>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href="orders.html" class="btn-primary" style="text-decoration: none; padding: 10px 20px;">📋 View Orders</a>
+      <a href="../qr-code.html" class="btn-primary" style="text-decoration: none; padding: 10px 20px;">📱 QR Code</a>
+    </div>
+  </div>
+
+
+
+
+  <div class="form-section">
+    <h2>Add New Item</h2>
+    <div class="form-group">
+      <input id="name" placeholder="Item name" class="input-field">
+      <input id="price" type="number" placeholder="Price" class="input-field">
+      <select id="category" class="input-field">
+        <option value="veg">🌱 Vegetarian</option>
+        <option value="nonveg">🔴 Non-Vegetarian</option>
+        <option value="drinks">🥤 Drinks</option>
+        <option value="dessert">🍰 Dessert</option>
+      </select>
+      <button onclick="addItem()" class="btn-primary">Add Item</button>
+    </div>
+  </div>
+    <h2>Current Menu</h2>
+    <table border="1" class="menu-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="menuTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

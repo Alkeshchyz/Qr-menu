@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Royal Cafe</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .my-orders-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .search-section h2 {
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .search-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input-group input {
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 250px;
+            transition: border-color 0.3s;
+        }
+
+        .search-input-group input:focus {
+            outline: none;
+            border-color: #8B4513;
+        }
+
+        .search-input-group button {
+            padding: 12px 30px;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .search-input-group button:hover {
+            background: #A0522D;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #8B4513;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .orders-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #8B4513;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-id {
+            font-size: 18px;
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        .order-status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-preparing {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .status-ready {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-completed {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .order-timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            font-size: 24px;
+        }
+
+        .timeline-step {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-step.completed {
+            color: #28a745;
+        }
+
+        .timeline-step.active {
+            color: #0075be;
+        }
+
+        .timeline-step.inactive {
+            color: #ccc;
+        }
+
+        .order-items {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .order-items h4 {
+            margin-top: 0;
+            color: #8B4513;
+        }
+
+        .order-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .meta-item {
+            font-size: 14px;
+        }
+
+        .meta-label {
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .empty-state h3 {
+            color: #8B4513;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            background: #8B4513;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty-state a:hover {
+            background: #A0522D;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #8B4513;
+            font-size: 18px;
+        }
+
+        .clear-btn {
+            padding: 12px 30px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .clear-btn:hover {
+            background: #c82333;
+        }
+
+        .delete-order-btn {
+            padding: 8px 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+
+        .delete-order-btn:hover {
+            background: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            .my-orders-container {
+                padding: 10px;
+            }
+
+            .search-input-group input {
+                width: 100%;
+            }
+
+            .order-timeline {
+                font-size: 20px;
+            }
+
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="logo">
+        <svg class="crown-icon" viewBox="0 0 64 64">
+            <path d="M8 48h48l-4-28-12 12-8-20-8 20-12-12z"/>
+        </svg>
+        <span class="brand">The Royal Cafe</span>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="my-orders-container">
+    <a href="index.html" class="back-link">← Back to Menu</a>
+
+    <div class="search-section">
+        <h2>📦 My Orders</h2>
+        <p>Enter your phone number to track your orders</p>
+        <div class="search-input-group">
+            <input type="tel" id="phoneInput" placeholder="Enter your phone number" value="">
+            <button onclick="searchOrders()">Search Orders</button>
+            <button class="clear-btn" onclick="clearSearch()">Clear</button>
+        </div>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+
+    <div id="ordersContainer"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>📍 Thank you for visiting Royal Cafe</p>
+</footer>
+
+<script>
+    const API = "http://127.0.0.1:5000/customer/orders";
+
+    // Allow Enter key to search
+    document.getElementById('phoneInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') searchOrders();
+    });
+
+    function searchOrders() {
+        const phone = document.getElementById('phoneInput').value.trim();
+        const container = document.getElementById('ordersContainer');
+        const errorMsg = document.getElementById('errorMessage');
+
+        // Clear previous content
+        container.innerHTML = '';
+        errorMsg.style.display = 'none';
+
+        if (!phone) {
+            showError('Please enter your phone number');
+            return;
+        }
+
+        // Show loading
+        container.innerHTML = '<div class="loading">🔍 Searching for your orders...</div>';
+
+        // Fetch all orders and filter by phone
+        fetch(API)
+            .then(res => res.json())
+            .then(data => {
+                const orders = data.filter(order => 
+                    order.customer_phone === phone || 
+                    order.customer_phone.includes(phone.replace(/\D/g, ''))
+                );
+
+                if (orders.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No Orders Found</h3>
+                            <p>We couldn't find any orders for phone number: ${phone}</p>
+                            <a href="index.html">Browse Menu & Place Order</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Sort orders by date (newest first)
+                orders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+                // Display orders
+                container.innerHTML = '';
+                orders.forEach(order => {
+                    const card = createOrderCard(order);
+                    container.appendChild(card);
+                });
+            })
+            .catch(err => {
+                console.error("Error fetching orders:", err);
+                showError('Failed to fetch orders. Please try again.');
+            });
+    }
+
+    function createOrderCard(order) {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+
+        const statusClass = `status-${order.status}`;
+        const statusText = order.status.charAt(0).toUpperCase() + order.status.slice(1);
+
+        // Create timeline
+        const statuses = ['pending', 'preparing', 'ready', 'completed'];
+        const currentIndex = statuses.indexOf(order.status);
+        let timeline = '';
+        statuses.forEach((status, index) => {
+            const icon = status === 'pending' ? '⏳' : 
+                         status === 'preparing' ? '👨‍🍳' : 
+                         status === 'ready' ? '✅' : '🎉';
+            
+            let stepClass = 'inactive';
+            if (index < currentIndex) stepClass = 'completed';
+            else if (index === currentIndex) stepClass = 'active';
+
+            timeline += `<div class="timeline-step ${stepClass}">${icon}</div>`;
+        });
+
+        // Format date
+        const date = new Date(order.created_at);
+        const formattedDate = date.toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        // Create items list
+        let itemsHtml = '';
+        if (order.order_items && order.order_items.length > 0) {
+            order.order_items.forEach(item => {
+                itemsHtml += `
+                    <div class="order-item">
+                        <span>${item.menu_name || 'Item'} x${item.quantity}</span>
+                        <span>Rs. ${item.price * item.quantity}</span>
+                    </div>
+                `;
+            });
+        }
+
+        card.innerHTML = `
+            <div class="order-header">
+                <span class="order-id">Order #${order.id}</span>
+                <span class="order-status ${statusClass}">
+                    ${statusText === 'Preparing' ? '👨‍🍳 ' : ''}
+                    ${statusText === 'Ready' ? '✅ ' : ''}
+                    ${statusText === 'Pending' ? '⏳ ' : ''}
+                    ${statusText === 'Completed' ? '🎉 ' : ''}
+                    ${statusText}
+                </span>
+            </div>
+
+            <div class="order-timeline">
+                ${timeline}
+            </div>
+
+            <div class="order-items">
+                <h4>Order Items</h4>
+                ${itemsHtml}
+            </div>
+
+            <div class="order-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Customer:</span><br>
+                    ${order.customer_name}
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Phone:</span><br>
+                    ${order.customer_phone}
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Total Amount:</span><br>
+                    Rs. ${order.total_amount}
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Order Time:</span><br>
+                    ${formattedDate}
+                </div>
+            </div>
+
+            <button class="delete-order-btn" onclick="deleteOrder(${order.id})">🗑️ Delete Order</button>
+        `;
+
+        return card;
+    }
+
+    function showError(message) {
+        const errorMsg = document.getElementById('errorMessage');
+        errorMsg.textContent = message;
+        errorMsg.style.display = 'block';
+    }
+
+    function clearSearch() {
+        document.getElementById('phoneInput').value = '';
+        document.getElementById('ordersContainer').innerHTML = '';
+        document.getElementById('errorMessage').style.display = 'none';
+    }
+
+    function deleteOrder(orderId) {
+        if (confirm('Are you sure you want to delete this order from your history?')) {
+            fetch(`http://127.0.0.1:5000/orders/${orderId}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: 'customer' })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✓ Order removed from your history');
+                    searchOrders(); // Refresh the list
+                } else {
+                    alert('Error deleting order: ' + data.error);
+                }
+            })
+            .catch(err => {
+                console.error('Error deleting order:', err);
+                alert('Failed to delete order');
+            });
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+</head>
+<body>
+  <h2>Admin Login</h2>
+  <input id="user" placeholder="Username"><br><br>
+  <input id="pass" type="password" placeholder="Password"><br><br>
+  <button onclick="login()">Login</button>
+
+  <script>
+  function login(){
+    const username = document.getElementById("user").value;
+    const password = document.getElementById("pass").value;
+
+    fetch("http://127.0.0.1:5000/admin/login", {
+      method: "POST",
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({username, password})
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success){
+        alert("Login successful!");
+        window.location.href = "dashboard.html"; // Next step
+      } else {
+        alert("Invalid login!");
+      }
+    })
+  }
+  </script>
+</body>
+</html>
