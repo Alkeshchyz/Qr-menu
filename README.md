@@ -1,24 +1,24 @@
-# 🍽️ Royal Cafe QR Menu System
+# Royal Cafe QR Menu System
 
 A complete QR code-based menu system for restaurants with customer ordering and admin management.
 
 ## Features
 
 ### Customer Features
-- 📱 Responsive QR menu display
-- 🔍 Filter menu by category (Veg, Non-Veg, Drinks, Desserts)
-- 🛒 Shopping cart functionality
-- ✅ Order checkout with customer details
-- 📍 Real-time order tracking
-- 📊 Order status updates (Pending → Preparing → Ready → Completed)
+- Responsive QR menu display
+- Filter menu by category (Veg, Non-Veg, Drinks, Desserts)
+- Shopping cart functionality
+- Order checkout with customer details
+- Real-time order tracking
+- Order status updates (Pending → Preparing → Ready → Completed)
 
 ### Admin Features
-- 👨‍💼 Admin login & authentication
-- ➕ Add new menu items
-- ✏️ Edit existing menu items
-- 🗑️ Delete menu items
-- 📋 View all orders
-- 📊 Order status management
+- Admin login & authentication
+- Add new menu items
+- Edit existing menu items
+- Delete menu items
+- View all orders
+- Order status management
 
 ## Project Structure
 
